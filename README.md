@@ -57,7 +57,7 @@ Arquitectura cliente-servidor de tres niveles, comunicada por una API REST en fo
 
 ### Requisitos previos
 
-- JDK 21
+- JDK 25
 - MySQL en `localhost:3306`
 - Node.js y npm (versión compatible con Angular 22)
 - Angular CLI (`npm install -g @angular/cli`)
