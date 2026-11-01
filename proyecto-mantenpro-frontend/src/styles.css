@@ -1,0 +1,75 @@
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  --mp-primary: #2563eb;
+  --mp-primary-dark: #1d4ed8;
+  --mp-sidebar: #0f1b33;
+  --mp-bg: #f4f6fb;
+}
+
+body {
+  background: var(--mp-bg);
+  color: #1f2937;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--mp-primary);
+  --bs-btn-border-color: var(--mp-primary);
+  --bs-btn-hover-bg: var(--mp-primary-dark);
+  --bs-btn-hover-border-color: var(--mp-primary-dark);
+  --bs-btn-active-bg: var(--mp-primary-dark);
+  --bs-btn-active-border-color: var(--mp-primary-dark);
+  --bs-btn-disabled-bg: var(--mp-primary);
+  --bs-btn-disabled-border-color: var(--mp-primary);
+}
+
+.form-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* ---------- Pantallas de acceso (login / registro) ---------- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+}
+
+.auth-brand {
+  flex: 1;
+  background: linear-gradient(145deg, #0f1b33 0%, #1d4ed8 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+}
+
+.auth-brand h1 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.auth-brand li {
+  margin-bottom: 0.6rem;
+  opacity: 0.9;
+}
+
+.auth-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: #fff;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+@media (max-width: 900px) {
+  .auth-brand {
+    display: none;
+  }
+}

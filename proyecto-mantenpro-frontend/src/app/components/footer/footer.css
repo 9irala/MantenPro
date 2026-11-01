@@ -1,0 +1,38 @@
+.app-footer {
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  padding: 1.75rem 2rem 1.25rem;
+}
+
+.marca {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--mp-sidebar);
+}
+
+.marca i {
+  color: var(--mp-primary);
+}
+
+.titulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  margin-bottom: 0.6rem;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 991.98px) {
+  .app-footer {
+    padding: 1.5rem 1rem 1rem;
+  }
+}

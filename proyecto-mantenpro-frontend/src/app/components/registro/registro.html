@@ -1,0 +1,55 @@
+<div class="auth-wrapper">
+  <section class="auth-brand">
+    <div class="mb-4"><i class="bi bi-person-plus" style="font-size: 3rem"></i></div>
+    <h1 class="display-5">Crea tu cuenta</h1>
+    <p class="lead">Regístrate para gestionar el mantenimiento de tu planta con MantenPro.</p>
+  </section>
+
+  <section class="auth-form">
+    <form class="auth-card" [formGroup]="form" (ngSubmit)="registrar()" novalidate>
+      <h3 class="fw-semibold">Registro de usuario</h3>
+      <p class="text-muted mb-4">Completa tus datos para crear una cuenta.</p>
+
+      @if (error()) {
+        <div class="alert alert-danger py-2" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ error() }}</div>
+      }
+
+      <div class="mb-3">
+        <label class="form-label">Nombre completo</label>
+        <input class="form-control" formControlName="nombre" [class.is-invalid]="form.controls.nombre.invalid && form.controls.nombre.touched" />
+        <app-field-error [control]="form.controls.nombre" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control" formControlName="email" [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched" />
+        <app-field-error [control]="form.controls.email" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" class="form-control" formControlName="password" [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched" autocomplete="new-password" />
+        <app-field-error [control]="form.controls.password" />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Confirmar contraseña</label>
+        <input type="password" class="form-control" formControlName="confirmar"
+          [class.is-invalid]="(form.controls.confirmar.touched && form.controls.confirmar.invalid) || (form.controls.confirmar.touched && form.hasError('noCoinciden'))" autocomplete="new-password" />
+        <app-field-error [control]="form.controls.confirmar" />
+        @if (form.hasError('noCoinciden') && form.controls.confirmar.touched && !form.controls.confirmar.hasError('required')) {
+          <div class="invalid-feedback d-block">Las contraseñas no coinciden.</div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="cargando()">
+        @if (cargando()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+        Crear cuenta
+      </button>
+
+      <p class="text-center text-muted mt-4 mb-0">
+        ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+      </p>
+    </form>
+  </section>
+</div>

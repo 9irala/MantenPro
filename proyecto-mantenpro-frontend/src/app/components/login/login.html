@@ -1,0 +1,53 @@
+<div class="auth-wrapper">
+  <section class="auth-brand">
+    <div class="mb-4"><i class="bi bi-gear-wide-connected" style="font-size: 3rem"></i></div>
+    <h1 class="display-5">MantenPro</h1>
+    <p class="lead mb-4">Gestión digital del mantenimiento de maquinaria industrial.</p>
+    <ul class="list-unstyled">
+      <li><i class="bi bi-check-circle me-2"></i>Inventario de máquinas y técnicos</li>
+      <li><i class="bi bi-check-circle me-2"></i>Órdenes de mantenimiento preventivo y correctivo</li>
+      <li><i class="bi bi-check-circle me-2"></i>Control de repuestos y proveedores</li>
+    </ul>
+    <small class="mt-5 opacity-75">ODS 9 · Industria, Innovación e Infraestructura</small>
+  </section>
+
+  <section class="auth-form">
+    <form class="auth-card" [formGroup]="form" (ngSubmit)="iniciarSesion()" novalidate>
+      <h3 class="fw-semibold">Iniciar sesión</h3>
+      <p class="text-muted mb-4">Ingresa con tu cuenta para acceder al sistema.</p>
+
+      @if (error()) {
+        <div class="alert alert-danger py-2" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ error() }}</div>
+      }
+
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control" formControlName="email" placeholder="correo@empresa.com"
+          [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched" autocomplete="username" />
+        <app-field-error [control]="form.controls.email" />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Contraseña</label>
+        <div class="input-group">
+          <input [type]="verPassword() ? 'text' : 'password'" class="form-control" formControlName="password"
+            placeholder="••••••••" [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched"
+            autocomplete="current-password" />
+          <button type="button" class="btn btn-outline-secondary" (click)="verPassword.set(!verPassword())" title="Mostrar / ocultar">
+            <i class="bi" [class.bi-eye]="!verPassword()" [class.bi-eye-slash]="verPassword()"></i>
+          </button>
+        </div>
+        <app-field-error [control]="form.controls.password" />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="cargando()">
+        @if (cargando()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+        Ingresar
+      </button>
+
+      <p class="text-center text-muted mt-4 mb-0">
+        ¿No tienes cuenta? <a routerLink="/registro">Regístrate</a>
+      </p>
+    </form>
+  </section>
+</div>

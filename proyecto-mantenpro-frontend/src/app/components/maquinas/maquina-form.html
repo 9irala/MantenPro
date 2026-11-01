@@ -1,0 +1,61 @@
+<app-page-header [titulo]="esEdicion ? 'Editar máquina' : 'Nueva máquina'" />
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    @if (cargando()) {
+      <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nombre *</label>
+            <input class="form-control" formControlName="nombre" [class.is-invalid]="invalido('nombre')" placeholder="Ej. Compresor A3" />
+            <app-field-error [control]="form.controls.nombre" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Modelo *</label>
+            <input class="form-control" formControlName="modelo" [class.is-invalid]="invalido('modelo')" placeholder="Ej. CX-200" />
+            <app-field-error [control]="form.controls.modelo" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Número de serie *</label>
+            <input class="form-control" formControlName="numeroSerie" [class.is-invalid]="invalido('numeroSerie')" placeholder="Ej. SN-0001" />
+            <app-field-error [control]="form.controls.numeroSerie" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Fecha de compra</label>
+            <input type="date" class="form-control" formControlName="fechaCompra" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Tipo de máquina *</label>
+            <select class="form-select" formControlName="tipoMaquinaId" [class.is-invalid]="invalido('tipoMaquinaId')">
+              <option [ngValue]="null" disabled>Selecciona un tipo...</option>
+              @for (t of tipos(); track t.id) {
+                <option [ngValue]="t.id">{{ t.nombre }}</option>
+              }
+            </select>
+            <app-field-error [control]="form.controls.tipoMaquinaId" />
+            @if (tipos().length === 0) {
+              <div class="form-text">Aún no hay tipos registrados. <a routerLink="/intranet/tipos-maquina/nuevo">Crear un tipo</a></div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Estado *</label>
+            <select class="form-select" formControlName="estado">
+              @for (e of estados; track e) {
+                <option [value]="e">{{ e }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+            @if (guardando()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+            {{ esEdicion ? 'Guardar cambios' : 'Registrar' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancelar()">Cancelar</button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

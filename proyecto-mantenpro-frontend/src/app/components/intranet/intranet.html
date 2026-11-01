@@ -1,0 +1,51 @@
+<div class="layout">
+  <aside class="sidebar" [class.abierto]="menuAbierto()">
+    <div class="brand">
+      <i class="bi bi-gear-wide-connected fs-3"></i>
+      <span>MantenPro</span>
+    </div>
+
+    <nav (click)="menuAbierto.set(false)">
+      @for (item of principal; track item.ruta) {
+        <a [routerLink]="item.ruta" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!item.exacto }">
+          <i [class]="'bi ' + item.icono"></i>{{ item.texto }}
+        </a>
+      }
+
+      <div class="grupo">Equipos</div>
+      @for (item of equipos; track item.ruta) {
+        <a [routerLink]="item.ruta" routerLinkActive="active">
+          <i [class]="'bi ' + item.icono"></i>{{ item.texto }}
+        </a>
+      }
+
+      <div class="grupo">Inventario</div>
+      @for (item of inventario; track item.ruta) {
+        <a [routerLink]="item.ruta" routerLinkActive="active">
+          <i [class]="'bi ' + item.icono"></i>{{ item.texto }}
+        </a>
+      }
+
+      <div class="grupo">Administración</div>
+      @for (item of administracion; track item.ruta) {
+        <a [routerLink]="item.ruta" routerLinkActive="active">
+          <i [class]="'bi ' + item.icono"></i>{{ item.texto }}
+        </a>
+      }
+    </nav>
+  </aside>
+
+  @if (menuAbierto()) {
+    <div class="overlay d-lg-none" (click)="menuAbierto.set(false)"></div>
+  }
+
+  <div class="principal">
+    <app-header (menuToggle)="menuAbierto.set(!menuAbierto())" />
+
+    <main class="contenido">
+      <router-outlet />
+    </main>
+
+    <app-footer />
+  </div>
+</div>

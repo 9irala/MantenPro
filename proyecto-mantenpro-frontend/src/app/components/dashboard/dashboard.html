@@ -1,0 +1,100 @@
+<app-page-header titulo="Dashboard" subtitulo="Resumen general del mantenimiento" />
+
+@if (cargando()) {
+  <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+} @else {
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <a routerLink="/intranet/maquinas" class="text-decoration-none">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-3 bg-primary-subtle text-primary p-3 fs-3"><i class="bi bi-gear-wide-connected"></i></div>
+          <div>
+            <div class="text-muted small">Máquinas operativas</div>
+            <div class="fs-3 fw-semibold text-body">{{ operativas() }} <span class="fs-6 text-muted">/ {{ maquinas().length }}</span></div>
+          </div>
+        </div></div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <a routerLink="/intranet/ordenes" class="text-decoration-none">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-3 bg-warning-subtle text-warning-emphasis p-3 fs-3"><i class="bi bi-clipboard-check"></i></div>
+          <div>
+            <div class="text-muted small">Órdenes abiertas</div>
+            <div class="fs-3 fw-semibold text-body">{{ ordenesAbiertas() }}</div>
+          </div>
+        </div></div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <a routerLink="/intranet/repuestos" class="text-decoration-none">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-3 bg-danger-subtle text-danger p-3 fs-3"><i class="bi bi-box-seam"></i></div>
+          <div>
+            <div class="text-muted small">Repuestos con stock bajo</div>
+            <div class="fs-3 fw-semibold text-body">{{ stockBajo().length }}</div>
+          </div>
+        </div></div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <a routerLink="/intranet/tecnicos" class="text-decoration-none">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-3 bg-success-subtle text-success p-3 fs-3"><i class="bi bi-person-gear"></i></div>
+          <div>
+            <div class="text-muted small">Técnicos registrados</div>
+            <div class="fs-3 fw-semibold text-body">{{ tecnicos().length }}</div>
+          </div>
+        </div></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Órdenes recientes</h5>
+            <a routerLink="/intranet/ordenes" class="small">Ver todas</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr><th>Máquina</th><th>Técnico</th><th>Tipo</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                @for (o of recientes(); track o.id) {
+                  <tr>
+                    <td><a [routerLink]="['/intranet/ordenes', o.id]" class="text-decoration-none fw-medium">{{ o.maquina.nombre }}</a></td>
+                    <td>{{ o.tecnico.nombre }}</td>
+                    <td>{{ o.tipo }}</td>
+                    <td><span [class]="'badge text-bg-' + colorEstado(o.estado)">{{ o.estado }}</span></td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="4" class="text-center text-muted py-4">Aún no hay órdenes registradas</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="mb-3">Repuestos por reponer</h5>
+          @for (r of stockBajo(); track r.id) {
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+              <span>{{ r.nombre }}</span>
+              <span class="badge text-bg-danger">{{ r.stock }} u.</span>
+            </div>
+          } @empty {
+            <p class="text-muted mb-0"><i class="bi bi-check-circle text-success me-1"></i>Todo el stock está en niveles normales.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
