@@ -21,9 +21,9 @@ export class LoginService {
         );
     }
 
-    /** El registro de usuarios es público en el backend (POST /api/usuarios) */
+    /** Registro público: el backend siempre crea la cuenta con rol USER */
     registrar(datos: RegistroRequest) {
-        return this.http.post(`${API_URL}/usuarios`, datos, this.propio);
+        return this.http.post(`${API_URL}/auth/registro`, datos, this.propio);
     }
 
     setToken(token: string): void {
