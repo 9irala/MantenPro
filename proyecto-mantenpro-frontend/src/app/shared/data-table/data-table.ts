@@ -8,7 +8,12 @@ export interface Columna<T> {
   badge?: (fila: T) => string;
 }
 
-/** Tabla reutilizable con búsqueda, paginación y acciones de editar / eliminar */
+/**
+ * Tabla reutilizable con búsqueda, paginación y acciones de editar / eliminar.
+ * Modo local (por defecto): filtra y pagina en el navegador.
+ * Modo servidor: muestra la página recibida y avisa con eventos cuando el usuario
+ * cambia de página o busca; el componente padre pide los datos a la API.
+ */
 @Component({
   selector: 'app-data-table',
   templateUrl: './data-table.html',
@@ -20,6 +25,14 @@ export class DataTable<T> {
   cargando = input(false);
   /** Si es true se muestra un botón "ver detalle" en cada fila */
   verDetalle = input(false);
+
+  // --- Modo servidor ---
+  servidor = input(false);
+  totalRegistros = input(0);
+  paginaExterna = input(1);
+  totalPaginasExterno = input(1);
+  cambioPagina = output<number>();
+  cambioBusqueda = output<string>();
 
   ver = output<T>();
   editar = output<T>();
@@ -37,19 +50,40 @@ export class DataTable<T> {
     );
   });
 
-  totalPaginas = computed(() => Math.max(1, Math.ceil(this.filtradas().length / this.porPagina)));
-  paginaActual = computed(() => Math.min(this.pagina(), this.totalPaginas()));
+  total = computed(() => (this.servidor() ? this.totalRegistros() : this.filtradas().length));
+
+  totalPaginas = computed(() =>
+    this.servidor()
+      ? Math.max(1, this.totalPaginasExterno())
+      : Math.max(1, Math.ceil(this.filtradas().length / this.porPagina))
+  );
+
+  paginaActual = computed(() =>
+    this.servidor() ? this.paginaExterna() : Math.min(this.pagina(), this.totalPaginas())
+  );
+
   visibles = computed(() => {
+    if (this.servidor()) return this.filas();
     const inicio = (this.paginaActual() - 1) * this.porPagina;
     return this.filtradas().slice(inicio, inicio + this.porPagina);
   });
 
   buscar(evento: Event) {
-    this.busqueda.set((evento.target as HTMLInputElement).value);
-    this.pagina.set(1);
+    const texto = (evento.target as HTMLInputElement).value;
+    this.busqueda.set(texto);
+    if (this.servidor()) {
+      this.cambioBusqueda.emit(texto);
+    } else {
+      this.pagina.set(1);
+    }
   }
 
   irA(pagina: number) {
-    this.pagina.set(Math.min(Math.max(1, pagina), this.totalPaginas()));
+    const destino = Math.min(Math.max(1, pagina), this.totalPaginas());
+    if (this.servidor()) {
+      this.cambioPagina.emit(destino);
+    } else {
+      this.pagina.set(destino);
+    }
   }
 }

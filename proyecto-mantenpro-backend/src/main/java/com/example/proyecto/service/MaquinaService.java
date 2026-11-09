@@ -6,6 +6,8 @@ import com.example.proyecto.entities.TipoMaquina;
 import com.example.proyecto.repositories.MaquinaRepository;
 import com.example.proyecto.repositories.TipoMaquinaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -72,5 +74,9 @@ public class MaquinaService {
             throw new ResourceNotFoundException("Máquina no encontrado con id: " + id);
         }
         maquinaRepository.deleteById(id);
+    }
+
+    public Page<Maquina> listarPaginado(String q, Pageable pageable) {
+        return maquinaRepository.buscar(q == null ? "" : q.trim(), pageable);
     }
 }

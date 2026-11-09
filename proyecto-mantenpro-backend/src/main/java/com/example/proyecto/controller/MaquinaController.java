@@ -7,6 +7,10 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.example.proyecto.dto.PageResponse;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 
@@ -23,6 +27,20 @@ public class MaquinaController {
     @GetMapping
     public ResponseEntity<List<Maquina>> listarTodas() {
         return ResponseEntity.ok(maquinaService.listarTodas());
+    }
+
+    @GetMapping("/paginado")
+    public ResponseEntity<PageResponse<Maquina>> listarPaginado(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "8") int size,
+            @RequestParam(defaultValue = "") String q) {
+
+        Pageable pageable = PageRequest.of(
+                Math.max(page, 0),
+                Math.min(Math.max(size, 1), 50),   // tope de 50 por página
+                Sort.by("id"));
+
+        return ResponseEntity.ok(PageResponse.of(maquinaService.listarPaginado(q, pageable)));
     }
 
     @GetMapping("/{id}")

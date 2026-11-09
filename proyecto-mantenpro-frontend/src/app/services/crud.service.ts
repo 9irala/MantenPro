@@ -1,6 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { API_URL } from '../app.constants';
+import { Pagina } from '../model/pagina';
 
 /**
  * Servicio base con las operaciones CRUD contra la API REST.
@@ -16,6 +17,13 @@ export abstract class CrudService<T, P = T> {
 
     listar() {
         return this.http.get<T[]>(this.url);
+    }
+
+    /** Solo disponible en los recursos cuyo backend tiene GET /<recurso>/paginado */
+    listarPaginado(pagina: number, tamano: number, q = '') {
+        let params = new HttpParams().set('page', pagina).set('size', tamano);
+        if (q.trim()) params = params.set('q', q.trim());
+        return this.http.get<Pagina<T>>(`${this.url}/paginado`, { params });
     }
 
     obtener(id: number) {

@@ -13,10 +13,14 @@ import { MaquinaService } from '../../services/maquina.service';
     <app-page-header titulo="Máquinas" subtitulo="Inventario de maquinaria de la planta"
       rutaNuevo="/intranet/maquinas/nuevo" textoBoton="Nueva máquina" />
     <app-data-table [columnas]="columnas" [filas]="items()" [cargando]="cargando()"
+      [servidor]="true" [totalRegistros]="totalRegistros()"
+      [paginaExterna]="pagina()" [totalPaginasExterno]="totalPaginas()"
+      (cambioPagina)="cambiarPagina($event)" (cambioBusqueda)="buscar($event)"
       (editar)="editar($event)" (eliminar)="eliminar($event)" />
   `,
 })
 export class MaquinaList extends ListaBase<Maquina, MaquinaPayload> {
+  protected override readonly paginado = true;
   protected servicio = inject(MaquinaService);
   protected ruta = '/intranet/maquinas';
   protected entidad = 'la máquina';
