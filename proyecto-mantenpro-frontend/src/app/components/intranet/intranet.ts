@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
+import { UsuarioActualService } from '../../services/usuario-actual.service';
 
 interface ItemMenu {
   ruta: string;
@@ -19,6 +20,13 @@ interface ItemMenu {
 })
 export class Intranet {
   menuAbierto = signal(false);
+
+   private usuarioActual = inject(UsuarioActualService);
+  esAdmin = signal(false);
+
+  constructor() {
+    this.usuarioActual.obtener().subscribe(u => this.esAdmin.set(u?.role === 'ADMIN'));
+  }
 
   principal: ItemMenu[] = [
     { ruta: '/intranet', texto: 'Dashboard', icono: 'bi-speedometer2', exacto: true },

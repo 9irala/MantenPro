@@ -3,7 +3,7 @@ import { Login } from './components/login/login';
 import { Registro } from './components/registro/registro';
 import { Intranet } from './components/intranet/intranet';
 import { Error404 } from './components/error404/error404';
-import { authGuard, guestGuard } from './guards/auth.guard';
+import { adminGuard, authGuard, guestGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
     { path: '', component: Login, title: 'Iniciar sesión | MantenPro', canActivate: [guestGuard] },
@@ -48,9 +48,15 @@ export const routes: Routes = [
             { path: 'ordenes/:id/editar', loadComponent: () => import('./components/ordenes/orden-form').then(m => m.OrdenForm), title: 'Editar orden | MantenPro' },
 
             // Usuarios
-            { path: 'usuarios', loadComponent: () => import('./components/usuarios/usuario-list').then(m => m.UsuarioList), title: 'Usuarios | MantenPro' },
-            { path: 'usuarios/nuevo', loadComponent: () => import('./components/usuarios/usuario-form').then(m => m.UsuarioForm), title: 'Nuevo usuario | MantenPro' },
-            { path: 'usuarios/:id/editar', loadComponent: () => import('./components/usuarios/usuario-form').then(m => m.UsuarioForm), title: 'Editar usuario | MantenPro' },
+            {
+                path: 'usuarios',
+                canActivate: [adminGuard],
+                children: [
+                { path: '', loadComponent: () => import('./components/usuarios/usuario-list').then(m => m.UsuarioList), title: 'Usuarios | MantenPro' },
+                { path: 'nuevo', loadComponent: () => import('./components/usuarios/usuario-form').then(m => m.UsuarioForm), title: 'Nuevo usuario | MantenPro' },
+                { path: ':id/editar', loadComponent: () => import('./components/usuarios/usuario-form').then(m => m.UsuarioForm), title: 'Editar usuario | MantenPro' },
+                ],
+            },
         ],
     },
     { path: '**', component: Error404, title: 'Página no encontrada' },

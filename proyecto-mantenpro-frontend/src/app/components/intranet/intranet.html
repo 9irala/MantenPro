@@ -26,11 +26,13 @@
         </a>
       }
 
-      <div class="grupo">Administración</div>
-      @for (item of administracion; track item.ruta) {
-        <a [routerLink]="item.ruta" routerLinkActive="active">
-          <i [class]="'bi ' + item.icono"></i>{{ item.texto }}
-        </a>
+      @if (esAdmin()) {
+        <div class="grupo">Administración</div>
+        @for (item of administracion; track item.ruta) {
+          <a [routerLink]="item.ruta" routerLinkActive="active">
+            <i [class]="'bi ' + item.icono"></i>{{ item.texto }}
+          </a>
+        }
       }
     </nav>
   </aside>

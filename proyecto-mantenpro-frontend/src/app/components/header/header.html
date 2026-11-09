@@ -41,9 +41,11 @@
           <div class="fw-semibold text-truncate">{{ nombre() }}</div>
           <div class="small text-muted text-truncate">{{ email }}</div>
         </div>
-        <a class="item" routerLink="/intranet/usuarios" (click)="menuUsuario.set(false)">
-          <i class="bi bi-people me-2"></i>Gestionar usuarios
-        </a>
+        @if (usuario()?.role === 'ADMIN') {
+          <a class="item" routerLink="/intranet/usuarios" (click)="menuUsuario.set(false)">
+            <i class="bi bi-people me-2"></i>Gestionar usuarios
+          </a>
+        }
         <button type="button" class="item text-danger" (click)="cerrarSesion()">
           <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
         </button>
